@@ -10,6 +10,7 @@ EMAIL: rishabhprajapti150@gmail.com
 PHONE / WHATSAPP: +91 9137146412
 LINKEDIN: https://www.linkedin.com/in/rishabh-prajapati-8358ab209/
 GITHUB: https://github.com/rishabhprajapti150
+PORTFOLIO: https://rishabhprajapati-dev.vercel.app/
 OPEN TO: Full Stack, MERN, Node.js, React.js and Next.js developer roles. Full-time, hybrid or remote. Based in Mumbai; open to jobs in Mumbai or remote.
 
 SUMMARY:
