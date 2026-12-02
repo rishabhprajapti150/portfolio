@@ -1,16 +1,10 @@
-/** @type {import('next').NextConfig} */
-const isProd = process.env.NODE_ENV === "production";
+import type { NextConfig } from "next";
 
-const nextConfig = {
-  output: "export", // needed for static hosting
+// Hosted on Vercel (needed for the AI chat and contact form API routes).
+const nextConfig: NextConfig = {
   images: {
-    unoptimized: true, // disable Image Optimization (needed for static hosting)
+    unoptimized: true,
   },
-  // Only use basePath/assetPrefix in production for GitHub Pages
-  ...(isProd && {
-    basePath: "/portfolio",
-    assetPrefix: "/portfolio/",
-  }),
 };
 
-module.exports = nextConfig;
+export default nextConfig;

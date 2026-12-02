@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rishabh Prajapati — Portfolio
 
-## Getting Started
+Next.js 15 + TypeScript + Tailwind CSS portfolio with:
 
-First, run the development server:
+- Experience timeline, projects (including MoRTH), skills and contact sections
+- **Ask my AI** chat — answers questions about Rishabh using Google Gemini (free tier)
+- Floating **WhatsApp** button
+- **Contact form** that emails messages to Rishabh (via Resend, free tier)
+- Dark / light mode, mobile friendly
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in your keys
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy on Vercel (free)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+GitHub Pages can only host static files, so the AI chat and contact form need Vercel.
 
-## Learn More
+1. Go to https://vercel.com and sign in with GitHub.
+2. Click **Add New → Project**, choose the `portfolio` repo, click **Import**.
+3. Open **Environment Variables** and add:
 
-To learn more about Next.js, take a look at the following resources:
+   | Name | Value |
+   |---|---|
+   | `GEMINI_API_KEY` | from https://aistudio.google.com → **Get API key** |
+   | `RESEND_API_KEY` | from https://resend.com → **API Keys** |
+   | `CONTACT_TO_EMAIL` | `rishabhprajapti150@gmail.com` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. Click **Deploy**. Every `git push` after this updates the site automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> Never put API keys in the code. Keep them only in Vercel (or `.env.local`, which git ignores).
 
-## Deploy on Vercel
+## Where to edit things
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| What | File |
+|---|---|
+| Text, projects, experience, links | `src/lib/data.ts` |
+| What the AI knows about you | `src/lib/ai-profile.ts` |
+| Resume PDF (Download button) | `public/Rishabh_Fullstack.pdf` |
+| Profile photo | `public/portfolio-icon.jpg` |
+| AI limits | `AI_LIMIT_PER_VISITOR`, `AI_DAILY_LIMIT` env vars |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+When your resume changes, update **both** `data.ts` and `ai-profile.ts`.
